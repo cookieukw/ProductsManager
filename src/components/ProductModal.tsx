@@ -49,35 +49,35 @@ const ProductModal: React.FC<ProductModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center sm:p-4">
-      <div className="bg-white w-full sm:rounded-xl rounded-t-2xl shadow-xl sm:max-w-lg max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom duration-300 sm:zoom-in-95">
-        <div className="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex justify-between items-center z-10">
-          <h2 className="text-lg font-bold text-slate-800">
+    <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center sm:p-4">
+      <div className="bg-card w-full sm:rounded-xl rounded-t-2xl shadow-xl sm:max-w-lg max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom duration-300 sm:zoom-in-95 border border-border">
+        <div className="sticky top-0 bg-card border-b border-border px-6 py-4 flex justify-between items-center z-10">
+          <h2 className="text-lg font-bold text-foreground">
             {product?.id ? "Editar Produto" : "Novo Produto"}
           </h2>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1"
+            className="text-muted-foreground hover:text-foreground p-1"
           >
             <X size={24} />
           </button>
         </div>
         <form onSubmit={onSave} className="p-6 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Código de Barras
             </label>
             <div className="flex gap-2">
               <input
                 name="barcode"
                 defaultValue={product?.barcode || ""}
-                className="flex-1 px-4 py-3 sm:py-2 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-emerald-500 font-mono text-slate-600"
+                className="flex-1 px-4 py-3 sm:py-2 rounded-lg border border-input bg-background outline-none focus:ring-2 focus:ring-ring font-mono text-foreground"
                 placeholder="Opcional"
               />
               <button
                 type="button"
                 onClick={startScanFill}
-                className="px-3 bg-slate-100 text-slate-600 border border-slate-300 rounded-lg hover:bg-slate-200"
+                className="px-3 bg-secondary text-secondary-foreground border border-border rounded-lg hover:bg-secondary/80"
                 title="Ler com câmera"
               >
                 <Camera size={20} />
@@ -86,26 +86,26 @@ const ProductModal: React.FC<ProductModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Nome
             </label>
             <input
               name="name"
               required
               defaultValue={product?.name || ""}
-              className="w-full px-4 py-3 sm:py-2 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full px-4 py-3 sm:py-2 rounded-lg border border-input bg-background outline-none focus:ring-2 focus:ring-ring text-foreground"
               placeholder="Ex: Ração"
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Categoria
               </label>
               <select
                 name="category"
                 defaultValue={product?.category || categories[0]}
-                className="w-full px-4 py-3 sm:py-2 rounded-lg border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full px-4 py-3 sm:py-2 rounded-lg border border-input bg-background outline-none focus:ring-2 focus:ring-ring text-foreground"
               >
                 {categories.map((c) => (
                   <option key={c} value={c}>
@@ -115,13 +115,13 @@ const ProductModal: React.FC<ProductModalProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Unidade
               </label>
               <select
                 name="unit"
                 defaultValue={product?.unit || units[0]}
-                className="w-full px-4 py-3 sm:py-2 rounded-lg border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full px-4 py-3 sm:py-2 rounded-lg border border-input bg-background outline-none focus:ring-2 focus:ring-ring text-foreground"
               >
                 {units.map((u) => (
                   <option key={u} value={u}>
@@ -133,7 +133,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Qtd Inicial
               </label>
               <input
@@ -142,15 +142,15 @@ const ProductModal: React.FC<ProductModalProps> = ({
                 step="0.01"
                 required
                 defaultValue={product?.quantity}
-                className="w-full px-4 py-3 sm:py-2 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full px-4 py-3 sm:py-2 rounded-lg border border-input bg-background outline-none focus:ring-2 focus:ring-ring text-foreground"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Preço (R$)
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-medium">
                   R$
                 </span>
                 <input
@@ -160,7 +160,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
                   required
                   value={priceDisplay}
                   onChange={handlePriceChange}
-                  className="w-full pl-10 pr-4 py-3 sm:py-2 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-emerald-500 font-medium text-slate-800"
+                  className="w-full pl-10 pr-4 py-3 sm:py-2 rounded-lg border border-input bg-background outline-none focus:ring-2 focus:ring-ring font-medium text-foreground"
                   placeholder="0,00"
                 />
               </div>

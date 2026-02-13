@@ -80,9 +80,9 @@ const BarcodeScanner: React.FC<BarcodeScannerProps> = ({
         </button>
       </div>
       {error ? (
-        <div className="p-6 bg-white rounded-lg max-w-xs text-center">
-          <AlertCircle className="mx-auto text-red-500 mb-2" size={32} />
-          <p className="text-slate-800 mb-4">{error}</p>
+        <div className="p-6 bg-card text-card-foreground rounded-lg max-w-xs text-center border border-border">
+          <AlertCircle className="mx-auto text-destructive mb-2" size={32} />
+          <p className="text-foreground mb-4">{error}</p>
           <Button onClick={onClose}>Fechar</Button>
         </div>
       ) : (

@@ -7,7 +7,7 @@ interface CardProps {
 
 const Card: React.FC<CardProps> = ({ children, className = "" }) => (
   <div
-    className={`bg-white rounded-xl shadow-sm border border-slate-200 ${className}`}
+    className={`bg-card text-card-foreground rounded-xl shadow-sm border border-border ${className}`}
   >
     {children}
   </div>

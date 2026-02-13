@@ -22,14 +22,12 @@ const Button: React.FC<ButtonProps> = ({
   type = "button",
 }) => {
   const variants = {
-    primary:
-      "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm active:bg-emerald-800",
+    primary: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
     secondary:
-      "bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-sm active:bg-slate-100",
+      "bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-sm border border-border",
     danger:
-      "bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 active:bg-red-200",
-    ghost:
-      "bg-transparent hover:bg-slate-100 text-slate-600 active:bg-slate-200",
+      "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm",
+    ghost: "hover:bg-accent hover:text-accent-foreground",
   };
 
   return (
