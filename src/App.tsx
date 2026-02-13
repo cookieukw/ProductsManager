@@ -417,8 +417,8 @@ export default function App() {
 
       {/* Header */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center">
+          <div className="flex items-center gap-2 flex-1">
             <div className="bg-emerald-100 p-2 rounded-lg shrink-0">
               <Database className="text-emerald-600" size={24} />
             </div>
@@ -430,7 +430,7 @@ export default function App() {
             </h1>
           </div>
 
-          <div className="hidden sm:flex gap-4">
+          <div className="hidden sm:flex gap-4 justify-center">
             <button
               onClick={() => setActiveTab("products")}
               className={`px-3 py-1 rounded-md font-medium transition-colors ${activeTab === "products" ? "bg-emerald-50 text-emerald-700" : "text-slate-600 hover:text-emerald-600"}`}
@@ -445,7 +445,7 @@ export default function App() {
             </button>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-1 justify-end">
             {activeTab === "products" && (
               <>
                 <input
