@@ -459,17 +459,11 @@ export default function App() {
                   variant="secondary"
                   icon={Upload}
                   onClick={() => fileInputRef.current?.click()}
-                  className="hidden sm:flex"
                 >
-                  Imp
+                  <span className="hidden sm:inline">Importar</span>
                 </Button>
-                <Button
-                  variant="secondary"
-                  icon={Download}
-                  onClick={exportCSV}
-                  className="hidden sm:flex"
-                >
-                  Exp
+                <Button variant="secondary" icon={Download} onClick={exportCSV}>
+                  <span className="hidden sm:inline">Exportar</span>
                 </Button>
                 <Button onClick={() => openNewModal()} icon={Plus}>
                   <span className="hidden sm:inline">Novo</span>
